@@ -1,43 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A Christmas Gift, Just for You</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff0d7;font-family:Georgia,serif;background:#171a2a}
-.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 16px;position:relative;background:linear-gradient(#10132255,#10132266),url("assets/christmas-winter-template.png") center/cover fixed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:#fff0d7;font-family:Georgia,serif;background:#171a2a;overflow-x:hidden}
+.screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 16px;position:relative;background:linear-gradient(#10132255,#10132266),url("assets/christmas-winter-template.png") center/cover fixed}
 .panel{width:min(760px,96vw);padding:28px 16px;background:#17182725;backdrop-filter:blur(4px);border-radius:25px}
 h1{font-size:clamp(42px,8vw,86px);font-style:italic;font-weight:400;margin:8px;text-shadow:0 0 24px #ffc879}
-.sub{font-size:20px;letter-spacing:.08em}.fields{display:flex;max-width:590px;margin:24px auto 18px;border:1px solid #f7dba8;border-radius:40px;background:#211f36aa;padding:10px}
-input{width:50%;min-width:0;background:transparent;border:0;outline:0;color:white;text-align:center;padding:10px;font:18px Georgia}input::placeholder{color:#f4ddc0}.sep{width:1px;background:#e9cc9b}
-button{cursor:pointer;color:#fff0d7;border:1px solid #ffe0a4;border-radius:30px;padding:13px 35px;background:linear-gradient(120deg,#b83a2b,#7c171b);font:19px Georgia;box-shadow:0 0 22px #ffbd5d66}
-.music{position:fixed;z-index:8;right:14px;top:14px;padding:10px 15px;font-size:14px;background:#171827dd}
-.note{margin-top:42px;letter-spacing:.2em;color:#f5d9a8}.hidden{display:none!important}.snow{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
-.flake{position:absolute;top:-15px;color:white;animation:fall linear infinite;text-shadow:0 0 8px white}@keyframes fall{to{transform:translate(35px,110vh)}}
-.error{height:24px;color:#ffe1ad}.stage{width:min(720px,95vw)}h2{font-size:clamp(30px,5vw,52px);font-weight:400;font-style:italic}
-.gift{width:190px;height:155px;margin:45px auto;position:relative;cursor:pointer;filter:drop-shadow(0 0 25px #ffd17a88);animation:bob 2.5s infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+.sub{font-size:20px;letter-spacing:.08em}
+.fields{display:flex;max-width:590px;margin:24px auto 18px;border:1px solid #f7dba8;border-radius:40px;background:#211f36aa;padding:10px}
+input{width:50%;min-width:0;background:transparent;border:0;outline:0;color:white;text-align:center;padding:10px;font:18px Georgia}
+input::placeholder{color:#f4ddc0}
+.sep{width:1px;background:#e9cc9b}
+button{cursor:pointer;touch-action:manipulation;color:#fff0d7;border:1px solid #ffe0a4;border-radius:30px;padding:13px 35px;background:linear-gradient(120deg,#b83a2b,#7c171b);font:19px Georgia;box-shadow:0 0 22px #ffbd5d66}
+.music{position:fixed;z-index:8;right:14px;top:max(14px,env(safe-area-inset-top));padding:10px 15px;font-size:14px;background:#171827dd}
+.note{margin-top:42px;letter-spacing:.2em;color:#f5d9a8}
+.hidden{display:none!important}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.flake{position:absolute;top:-15px;color:white;animation:fall linear infinite;text-shadow:0 0 8px white}
+@keyframes fall{to{transform:translate(35px,110vh)}}
+.error{min-height:24px;margin-top:10px;color:#ffe1ad;font-size:14px}
+.stage{width:min(720px,95vw)}
+h2{font-size:clamp(30px,5vw,52px);font-weight:400;font-style:italic}
+.gift{width:190px;height:155px;margin:45px auto;position:relative;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 0 25px #ffd17a88);animation:bob 2.5s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
 .box{position:absolute;bottom:0;left:10px;width:170px;height:110px;background:linear-gradient(90deg,#9d171d,#d34a32,#8e171b);border:2px solid #f4d08b;border-radius:7px}
 .box:after{content:"";position:absolute;left:69px;width:28px;height:100%;background:#e9c27b}
 .lid{position:absolute;z-index:2;left:0;top:23px;width:190px;height:34px;background:#bd3427;border:2px solid #f4d08b;border-radius:7px;transform-origin:10% 100%;transition:transform .8s}
 .lid:after{content:"";position:absolute;left:80px;top:-32px;width:28px;height:32px;background:#e9c27b}
-.open .lid{transform:translate(-45px,-85px) rotate(-28deg)}.postwrap{perspective:1300px;width:min(540px,90vw);height:min(360px,60vw);min-height:250px;margin:26px auto;cursor:pointer}
-.card{height:100%;position:relative;transform-style:preserve-3d;transition:transform 1s}.card.flip{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border:5px solid #f1d8a7;border-radius:12px;overflow:hidden;background:#f6e6c8;color:#604735;box-shadow:0 20px 55px #0008}
-.face img{width:100%;height:100%;object-fit:cover}.back{transform:rotateY(180deg)}
-.placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#fff4dc,#ead5b1);color:#644a36}
-.placeholder strong{font-size:clamp(28px,5vw,46px);font-style:italic;font-weight:400}.placeholder small{margin-top:12px;letter-spacing:.15em}
-.back .placeholder{align-items:flex-start;text-align:left;line-height:1.7}
+.open .lid{transform:translate(-45px,-85px) rotate(-28deg)}
+.postwrap{perspective:1300px;width:min(540px,92vw);height:min(360px,68vw);min-height:290px;margin:24px auto;cursor:pointer;touch-action:manipulation}
+.card{height:100%;position:relative;transform-style:preserve-3d;transition:transform 1s}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid #f1d8a7;border-radius:12px;overflow:hidden;background:#f6e6c8;color:#604735;box-shadow:0 20px 55px #0008}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.back{transform:rotateY(180deg)}
+.placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#fff4dc,#ead5b1);color:#644a36}
+.placeholder strong{font-size:clamp(28px,5vw,46px);font-style:italic;font-weight:400}
+.placeholder small{margin-top:12px;letter-spacing:.15em;text-align:center}
+.back .placeholder{justify-content:flex-start;align-items:flex-start;text-align:left;line-height:1.55;overflow-y:auto}
+.back .placeholder h3{margin:0 0 8px;font-size:18px}
+.back .placeholder p{margin:0 0 10px;font-size:15px}
 .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:#080a14ed;opacity:0;pointer-events:none;transition:opacity 1.2s}
-.overlay.show{opacity:1;pointer-events:auto}.wish{max-width:680px;text-align:center}.wish h2{font-size:clamp(34px,6vw,62px);color:#fff0d8;text-shadow:0 0 24px #f6c77b77}.wish p{font-size:19px;line-height:1.9}.replay{margin-top:20px;background:transparent}
-@media(max-width:560px){.screen{background-attachment:scroll}.sub{font-size:16px}.fields input{font-size:15px;padding:8px 3px}.music{font-size:11px;padding:8px 10px}.note{font-size:11px;letter-spacing:.1em}}
+.overlay.show{opacity:1;pointer-events:auto}
+.wish{max-width:680px;max-height:88dvh;overflow-y:auto;text-align:center}
+.wish h2{font-size:clamp(32px,6vw,62px);color:#fff0d8;text-shadow:0 0 24px #f6c77b77}
+.wish p{font-size:19px;line-height:1.9}
+.replay{margin-top:20px;background:transparent}
+@media(max-width:560px){
+  .screen{background-attachment:scroll;padding:60px 12px 28px}
+  .sub{font-size:16px}
+  .fields{padding:8px}
+  .fields input{font-size:16px;padding:8px 4px}
+  button{padding:12px 28px;font-size:17px}
+  .music{font-size:11px;padding:8px 10px;right:10px;top:max(10px,env(safe-area-inset-top))}
+  .note{margin-top:28px;font-size:11px;letter-spacing:.1em}
+  .postwrap{min-height:305px}
+  .back .placeholder{padding:14px 16px;line-height:1.45}
+  .back .placeholder h3{margin:0 0 6px;font-size:15px}
+  .back .placeholder p{margin:0 0 8px;font-size:13px}
+  .wish p{font-size:16px;line-height:1.75}
+}
 </style></head><body>
 <div class="snow" id="snow"></div>
-<button class="music" id="musicBtn">♫ My Love Mine All Mine <span id="musicState">▶</span></button>
-<audio id="music" loop src="assets/my-love-mine-all-mine.mp3"></audio>
+<button type="button" class="music" id="musicBtn">♫ My Love Mine All Mine <span id="musicState">▶</span></button>
+<audio id="music" loop preload="auto" src="assets/my-love-mine-all-mine.mp3"></audio>
 
 <section class="screen" id="welcome"><div class="panel">
 <div style="letter-spacing:.3em;font-size:12px">A LITTLE WINTER MAGIC</div><h1>Merry Christmas!</h1><div style="font-size:32px">♡</div>
 <p class="sub">A little surprise is waiting for you... ♡</p>
-<form id="form"><div class="fields"><input id="name" placeholder="Your Name" required><span class="sep"></span><input id="birthday" placeholder="MM / DD" maxlength="5" required></div>
-<button>♔ &nbsp; Enter</button><div class="error" id="error"></div></form>
+<form id="form" novalidate><div class="fields"><input id="name" placeholder="Your Name" autocomplete="name" required><span class="sep"></span><input id="birthday" type="text" inputmode="numeric" placeholder="MM / DD" maxlength="5" autocomplete="off" required></div>
+<button type="submit">♔ &nbsp; Enter</button><div class="error" id="error"></div></form>
 <div class="note">✧ &nbsp; A Christmas Gift, Just for You &nbsp; ✧</div></div></section>
 
 <section class="screen hidden" id="giftScreen"><div class="stage"><div style="letter-spacing:.3em">SOMETHING SPECIAL FOR YOU</div><h2 id="giftTitle">A gift for you ♡</h2>
@@ -45,36 +78,90 @@ button{cursor:pointer;color:#fff0d7;border:1px solid #ffe0a4;border-radius:30px;
 
 <section class="screen hidden" id="cardScreen"><div class="stage"><div style="letter-spacing:.3em">A LITTLE KEEPSAKE</div><h2>A postcard, just for you</h2>
 <div class="postwrap" id="postwrap"><div class="card" id="card">
-<div class="face"><img src="assets/postcard-front.png" onerror="this.remove();this.nextElementSibling.style.display='flex'"><div class="placeholder" style="display:none"><strong>For You ♡</strong><small>YOUR CANVA FRONT IMAGE GOES HERE</small></div></div>
+<div class="face front">
+    <img id="frontImg" src="assets/postcard-front.png" alt="Postcard front">
+    <div class="placeholder" id="frontPlaceholder" style="display:none">
+        <strong>For You ♡</strong>
+        <small>YOUR CANVA FRONT IMAGE GOES HERE</small>
+    </div>
+</div>
 <div class="face back">
-    <img id="backImg" src="assets/postcard-back.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <div class="placeholder" style="display:none" id="backPlaceholder">
-        <h3>Querido/a <span id="cardName">friend</span>,</h3>
+    <img id="backImg" src="assets/postcard-back.png" alt="Postcard back">
+    <div class="placeholder" id="backPlaceholder" style="display:none">
+        <h3>Querido/a friend,</h3>
         <p>Que esta Navidad te traiga pequeños momentos de paz, calidez y felicidad. Me alegra mucho que nuestros caminos se hayan cruzado. Dondequiera que la vida nos lleve, espero que siempre tengas razones para sonreír.</p>
         <p>¡Feliz Navidad y un próspero año nuevo! ♡<br><br>Con mucho cariño,<br>Justin</p>
     </div>
 </div>
-</div></div><p>Tap the postcard to turn it over</p><button id="more" class="hidden">A little more...</button></div></section>
+</div></div><p>Tap the postcard to turn it over</p><button type="button" id="more" class="hidden">A little more...</button></div></section>
 
-<!-- 全屏祝福弹窗 (Overlay) -->
 <div class="overlay" id="overlay">
     <div class="wish">
         <div style="letter-spacing:.3em;color:#eacb91" id="wishSub">A CHRISTMAS WISH FOR YOU</div>
         <h2 id="wishTitle">¡Feliz Navidad ♡</h2>
         <p id="wishText">Que esta Navidad te traiga pequeños momentos de paz, calidez y felicidad. Me alegra mucho que nuestros caminos se hayan cruzado. Dondequiera que la vida nos lleve, espero que siempre tengas razones para sonreír.</p>
         <div style="color:#f2d29a;font-size:21px;font-style:italic">— Justin</div>
-        <button class="replay" id="replay">↻ &nbsp; Replay the surprise</button>
+        <button type="button" class="replay" id="replay">↻ &nbsp; Replay the surprise</button>
     </div>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);let playing=false;
+const $=id=>document.getElementById(id);
+let playing=false;
+const audio=$('music');
+
+function bindImageFallback(imgEl, placeholderEl){
+    if(!imgEl || !placeholderEl) return;
+    const showFallback = () => {
+        imgEl.style.display = 'none';
+        placeholderEl.style.display = 'flex';
+    };
+    const showImage = () => {
+        imgEl.style.display = 'block';
+        placeholderEl.style.display = 'none';
+    };
+    imgEl.addEventListener('error', showFallback);
+    imgEl.addEventListener('load', () => {
+        if(imgEl.naturalWidth > 0) showImage();
+        else showFallback();
+    });
+    if(imgEl.complete){
+        if(imgEl.naturalWidth > 0) showImage();
+        else showFallback();
+    }
+}
+
+bindImageFallback($('frontImg'), $('frontPlaceholder'));
+bindImageFallback($('backImg'), $('backPlaceholder'));
+
 for(let i=0;i<75;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'·';f.style.left=Math.random()*100+'vw';f.style.animationDuration=7+Math.random()*12+'s';f.style.animationDelay=-Math.random()*18+'s';f.style.fontSize=7+Math.random()*12+'px';$('snow').appendChild(f)}
+
 $('birthday').addEventListener('input',e=>{let v=e.target.value.replace(/[^0-9]/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v});
-$('musicBtn').onclick=async()=>{try{if(playing){$('music').pause();playing=false;$('musicState').textContent='▶'}else{await $('music').play();playing=true;$('musicState').textContent='Ⅱ'}}catch{alert('Add your legally obtained MP3 as assets/my-love-mine-all-mine.mp3 first.')}};
+
+document.addEventListener('touchstart',()=>{if(audio.readyState===0)audio.load()},{once:true,passive:true});
+
+function startMusic(){
+    return audio.play().then(()=>{
+        playing=true;
+        $('musicState').textContent='Ⅱ';
+    }).catch(()=>{});
+}
+
+$('musicBtn').onclick=async()=>{
+    try{
+        if(playing){audio.pause();playing=false;$('musicState').textContent='▶'}
+        else{await audio.play();playing=true;$('musicState').textContent='Ⅱ'}
+    }catch{
+        alert('Add your legally obtained MP3 as assets/my-love-mine-all-mine.mp3 first.')
+    }
+};
 
 $('form').onsubmit = e => {
     e.preventDefault();
+
+    if (!playing) {
+        startMusic();
+    }
 
     let n = $('name').value.trim();
     let b = $('birthday').value.trim();
@@ -84,7 +171,6 @@ $('form').onsubmit = e => {
         return;
     }
 
-    // 统一使用小写作为键名
     let guests = { 
         lesly: '04/18',
         baipor: '07/27'
@@ -92,39 +178,29 @@ $('form').onsubmit = e => {
 
     let key = n.toLowerCase();
 
-    // 如果你想只允许名单里的人打开（禁止 bella 等其他名字），把下面这 4 行前面的 // 删掉即可：
-    // if (!guests[key]) {
-    //     $('error').textContent = "Sorry, this gift isn't on the guest list. ♡";
-    //     return;
-    // }
-
     if (guests[key] && guests[key] !== b) {
         $('error').textContent = "That birthday doesn't match. Please try again. ♡";
         return;
     }
 
-    // 重置图片显示状态
-    $('backImg').style.display = 'block';
-    $('backPlaceholder').style.display = 'none';
+    $('error').textContent = '';
 
     if (key === 'baipor') {
-        // Baipor 专属：会优先加载 assets/postcard-back-baipor.png，若没有该图片则自动显示泰语文字卡片
-        $('backImg').src = 'assets/postcard-back-baipor.png';
         $('backPlaceholder').innerHTML = `
             <h3>สวัสดี ${n},</h3>
             <p>ขอให้คริสต์มาสนี้เต็มไปด้วยช่วงเวลาแห่งความสงบสุข ความอบอุ่น และความสุข ดีใจจริงๆ ที่เส้นทางของเราได้มาบรรจบกัน ไม่ว่าชีวิตจะพาเราไปที่ไหน ขอให้เธอมีเหตุผลให้ยิ้มได้เสมอ</p>
             <p>สุขสันต์วันคริสต์มาสและสวัสดีปีใหม่นะ! ♡<br><br>ด้วยความอบอุ่น,<br>Justin</p>
         `;
+        $('backImg').src = 'assets/postcard-back-baipor.png';
         $('wishTitle').textContent = 'สุขสันต์วันคริสต์มาส, ' + n + ' ♡';
         $('wishText').textContent = 'ขอให้คริสต์มาสนี้เต็มไปด้วยช่วงเวลาแห่งความสงบสุข ความอบอุ่น และความสุข ดีใจจริงๆ ที่เส้นทางของเราได้มาบรรจบกัน ไม่ว่าชีวิตจะพาเราไปที่ไหน ขอให้เธอมีเหตุผลให้ยิ้มได้เสมอ';
     } else {
-        // Lesly 及其他人：加载 assets/postcard-back.png 及西班牙语弹窗内容
-        $('backImg').src = 'assets/postcard-back.png';
         $('backPlaceholder').innerHTML = `
             <h3>Querido/a ${n},</h3>
             <p>Que esta Navidad te traiga pequeños momentos de paz, calidez y felicidad. Me alegra mucho que nuestros caminos se hayan cruzado. Dondequiera que la vida nos lleve, espero que siempre tengas razones para sonreír.</p>
             <p>¡Feliz Navidad y un próspero año nuevo! ♡<br><br>Con mucho cariño,<br>Justin</p>
         `;
+        $('backImg').src = 'assets/postcard-back.png';
         $('wishTitle').textContent = '¡Feliz Navidad, ' + n + ' ♡';
         $('wishText').textContent = 'Que esta Navidad te traiga pequeños momentos de paz, calidez y felicidad. Me alegra mucho que nuestros caminos se hayan cruzado. Dondequiera que la vida nos lleve, espero que siempre tengas razones para sonreír.';
     }
@@ -134,10 +210,9 @@ $('form').onsubmit = e => {
     $('welcome').classList.add('hidden');
     $('giftScreen').classList.remove('hidden');
 
-    $('music').play().then(() => {
-        playing = true;
-        $('musicState').textContent = 'Ⅱ';
-    }).catch(() => {});
+    if (!playing) {
+        startMusic();
+    }
 };
 
 function openGift(){$('gift').classList.add('open');setTimeout(()=>{$('giftScreen').classList.add('hidden');$('cardScreen').classList.remove('hidden')},900)}
